@@ -31,7 +31,6 @@ import uuid
 from distutils.util import strtobool
 from typing import Any, List, Tuple, Union, Optional
 
-import s3fs
 import torch
 import PIL
 from torchvision import transforms
@@ -505,11 +504,7 @@ def load_image(image_path, device='cuda'):
 
 
 def is_file(filename):
-    if not filename.startswith('s3://'):
-        return os.path.isfile(filename)
-    else:
-        s3 = s3fs.S3FileSystem(anon=False)
-        return s3.isfile(filename)
+    return os.path.isfile(filename)
 
 def pad_image(image, mode='reflect', height_patch=14, width_patch=14):
     # Get the input image shape

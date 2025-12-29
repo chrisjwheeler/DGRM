@@ -15,7 +15,6 @@ import tempfile
 import urllib
 import urllib.request
 import uuid
-import s3fs
 import hashlib
 import glob
 from typing import Any
@@ -383,11 +382,7 @@ def set_seed(seed=42):
 
 
 def is_file(filename):
-    if not filename.startswith('s3://'):
-        return os.path.isfile(filename)
-    else:
-        s3 = s3fs.S3FileSystem(anon=False)
-        return s3.isfile(filename)
+    return os.path.isfile(filename)
 
 
 def pad_image(image, mode='reflect', height_patch=14, width_patch=14):

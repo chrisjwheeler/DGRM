@@ -24,7 +24,7 @@ class AmbientHighNoise_EDMLowNoise_Loss:
 
 
     def __call__(self, net, images, labels=None, nature_noise=None, 
-                 current_sigma=0.0, augment_pipe=None):
+                 current_sigma=0.0):
         
         # Loss function that combines EDM loss for low noise scales and ambient loss for high noise scales
         # EDM loss: Used when sampled noise scale (sigma) is less than current_sigma
@@ -36,7 +36,6 @@ class AmbientHighNoise_EDMLowNoise_Loss:
         #   labels: Optional class labels tensor
         #   nature_noise: Nature noise tensor to add to images
         #   current_sigma: Current noise scale in training
-        #   augment_pipe: Optional data augmentation pipeline
         #
         # Returns:
         #   loss: Combined EDM and ambient loss tensor
@@ -58,7 +57,7 @@ class AmbientHighNoise_EDMLowNoise_Loss:
         rnd_normal = torch.randn([images.shape[0], 1, 1, 1], device=images.device)
         
         sigma = (rnd_normal * self.P_std + self.P_mean).exp()
-        y, augment_labels = augment_pipe(images) if augment_pipe is not None else (images, None)
+        y = images
         weight = (sigma ** 2 + self.sigma_data ** 2) / (sigma * self.sigma_data) ** 2
 
         n = torch.randn_like(y) * sigma
@@ -76,7 +75,7 @@ class AmbientHighNoise_EDMLowNoise_Loss:
         edm_flg = (sigma < current_sigma)
         noisy_target_flg = (sigma >= current_sigma)
         net_inp = (noisy_input_edm *  edm_flg + y_diffusion_noisy * noisy_target_flg)
-        x0_pred = net(net_inp, sigma, labels, augment_labels=augment_labels)
+        x0_pred = net(net_inp, sigma, labels)
         D_noisy_target_yn = ambient_utils.from_x0_pred_to_xnature_pred_ve_to_ve(x0_pred, y_diffusion_noisy, sigma, current_sigma)
 
         ## Calculating the loss function
