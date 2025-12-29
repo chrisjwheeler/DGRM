@@ -22,9 +22,6 @@ import wandb
 import string
 import random
 
-import subprocess
-import getpass
-
 warnings.filterwarnings('ignore', 'Grad strides do not match bucket view strides') # False warning printed by PyTorch 1.12.
 
 
@@ -54,7 +51,7 @@ def parse_int_list(s):
 @click.option('--cond',          help='Train class-conditional model', metavar='BOOL',              type=bool, default=False, show_default=True)
 @click.option('--arch',          help='Network architecture', metavar='ddpmpp|ncsnpp|adm',          type=click.Choice(['ddpmpp', 'ncsnpp', 'adm']), default='ddpmpp', show_default=True)
 @click.option('--precond',       help='Preconditioning & loss function', metavar='vp|ve|edm',       type=click.Choice(['vp', 've', 'edm']), default='edm', show_default=True)
-@click.option('--loss_type',          help='Loss function', metavar='edm|ambient_highnoise_edm_lownoise',               type=click.Choice(['edm', 'ambient_highnoise_edm_lownoise']), default='ambient_highnoise_edm_lownoise', show_default=True)
+@click.option('--loss_type',          help='Loss function', metavar='ambient_highnoise_edm_lownoise',               type=click.Choice(['ambient_highnoise_edm_lownoise']), default='ambient_highnoise_edm_lownoise', show_default=True)
 @click.option('--nature_noise_fixed',          help='Whether to fix the nature noise or not', metavar='BOOL',       type=bool, default=False, show_default=True)
 
 # Noise level above that noise level, we will use noisy target
@@ -157,10 +154,10 @@ def main(**kwargs):
     assert opts.precond == 'edm'
     c.network_kwargs.class_name = 'training.networks.EDMPrecond'
     
-    if opts.loss_type == 'edm':
-        c.loss_kwargs.class_name = 'training.loss.EDMLoss'
-    elif opts.loss_type == 'ambient_highnoise_edm_lownoise':
+    if opts.loss_type == 'ambient_highnoise_edm_lownoise':
         c.loss_kwargs.class_name = 'training.loss.AmbientHighNoise_EDMLowNoise_Loss'
+    else:
+        raise click.ClickException(f'Unsupported loss_type: {opts.loss_type}. Only "ambient_highnoise_edm_lownoise" is supported.')
         
         
     # Network options.

@@ -22,8 +22,6 @@ from torch_utils import training_stats
 from torch_utils import misc
 from torch_utils import ambient_utils
 import wandb
-import subprocess
-import pdb
 
 
 def training_loop(
