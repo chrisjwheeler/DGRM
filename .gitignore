@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.so
+*.pyd
+*.egg-info/
+*.egg
+*.pyo
+*.pkl
+*.log
+
+# Environment
+.env
+.venv/
+env/
+venv/
+pip-wheel-metadata/
+
+# Jupyter
+.ipynb_checkpoints
+
+# Datasets
+datasets_cifar_subsets
+results/
+cifar-data/
+
+# IDEs
+.vscode/
+.idea/
+*.sublime-workspace
+*.sublime-project
+
+# System
+.DS_Store
+Thumbs.db
+
+# Weights & Artifacts
+wandb/
+checkpoints/
+outputs/
+runs/
+training-runs/
+training/
+
+# Others
+*.tmp
+*.bak
+*.swp
+*.lock
+# End of Selection
+```
